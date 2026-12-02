@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Parlo: cream paper, petrol night, one orange for what is live */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #ddd2bf;
+  --color-paper: #fbf8f2;
+  --color-night: #14262b;
+  --color-teal: #2f5a5e;
+  --color-signal: #e8743b;
+  /* the signal dark enough for large text on cream */
+  --color-signal-deep: #b9501b;
+  /* the colours of the halo painting the user liked */
+  --color-peach: #f1c3a1;
+  --color-sand: #ecdccb;
+  --color-mist: #8aa6ad;
+  --color-petrol: #1f4a5a;
+  /* the red of a phone's hang-up button */
+  --color-alert: #e5484d;
+  --spacing-18: 4.5rem;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-open: open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.5s ease-out both;
+  --animate-wave: wave 0.9s ease-in-out infinite;
+  --animate-leak: leak 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee-back: marquee-back 45s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  /* four seconds of night, four of day: the sky and the ink keep the same time; the hands never stop */
+  --animate-hour-hand: spin 16s linear infinite;
+  --animate-minute-hand: spin 2s linear infinite;
+  --animate-night: night 8s linear infinite;
+  --animate-day-ink: day-ink 8s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-cloud: cloud 28s ease-in-out infinite alternate;
+  --animate-flow: flow 1.2s linear infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes open { from { opacity: 0; transform: translateY(32px) scale(0.97); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes wave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+  @keyframes leak { to { transform: translate(60%, -25%) scale(1.2); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes marquee-back { from { transform: translateX(-50%); } }
+  /* night first, then day, each turning into the other in under a second */
+  @keyframes night { 0%, 44% { opacity: 1; } 52%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes day-ink { 0%, 44% { color: var(--color-cream); } 52%, 94% { color: var(--color-night); } 100% { color: var(--color-cream); } }
+  @keyframes twinkle { 50% { opacity: 0.25; } }
+  @keyframes cloud { to { transform: translateX(3.5rem); } }
+  @keyframes flow { to { stroke-dashoffset: -9; } }
+}
+
+/* the ground of the frame: the halo painting's colours, a soft light in the middle, a fine grain */
+@utility bg-halo {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(42% 55% at 50% 48%, color-mix(in oklab, var(--color-paper) 85%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 50% 48%, color-mix(in oklab, var(--color-sand) 70%, transparent), transparent 75%),
+    linear-gradient(100deg, var(--color-peach) 0%, var(--color-sand) 40%, var(--color-mist) 72%, var(--color-petrol) 100%);
+}
+
+/* the faint grid of the whole page, in cells of 56px */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-night) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-night) 11%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* scroll-driven motion: each reads --p (0 to 1, written by useProgress) and stays at its end without script */
+/* a word lights up as the sentence crosses the screen; --n words, this one is --i */
+@utility reveal-word {
+  opacity: clamp(0.14, calc((var(--p, 1) - 0.12) / 0.62 * var(--n) - var(--i)), 1);
+}
+/* drifts up or down by --k px across the screen: the parallax of a card */
+@utility drift {
+  transform: translateY(calc((var(--p, 0.5) - 0.5) * var(--k, 0) * 1px));
+}
+/* rises into place in turn, number --i */
+@utility rise-in {
+  --t: clamp(0, calc((var(--p, 1) - 0.2) * 6 - var(--i, 0) * 0.5), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 28px));
+}
+
+/* the one width and side margin every part of the page keeps, from the bar to the footer */
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3.5rem; }
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  body { @apply bg-cream bg-grid font-sans text-night antialiased; }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; border-radius: 6px; }
+  h1 { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

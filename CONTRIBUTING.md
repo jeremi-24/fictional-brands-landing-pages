@@ -15,7 +15,7 @@ Translations live in `landing-pages/<project>/src/content/i18n.ts`. Native speak
 
 ## Ground rules
 
-- Keep the brands fictional: no real company names, logos or people.
+- Keep the brands fictional: no real company names, logos or people. One exception: a page may show the marks of real tools its product works with (Parlo's Gmail, WhatsApp and the like), taken from Simple Icons, never as customers or endorsements.
 - No text over product photos.
 - Respect `prefers-reduced-motion` for any new animation.
 - Images you add must be yours or free to redistribute; say where they come from.
