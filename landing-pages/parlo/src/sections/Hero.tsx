@@ -155,12 +155,12 @@ export function Hero({ config }: { config: Site['hero'] }) {
           <Brief brief={config.brief} />
         </div>
 
-        {/* the tools, passing slowly */}
+        {/* the tools, passing slowly; a finger can also scroll them, which is the only way when motion is turned off */}
         <p className="mt-12 text-center text-base font-semibold text-night/70">{config.tools}</p>
-        <div className="group mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-          <ul className="flex w-max animate-marquee gap-16 group-hover:[animation-play-state:paused]">
+        <div className="group mt-6 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] [scrollbar-width:none] motion-reduce:[mask-image:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex w-max animate-marquee gap-16 group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused] motion-reduce:gap-10 motion-reduce:px-1 motion-reduce:pb-2">
             {[...TOOLS, ...TOOLS].map((tool, i) => (
-              <li key={i} aria-hidden={i >= TOOLS.length ? true : undefined}>
+              <li key={i} aria-hidden={i >= TOOLS.length ? true : undefined} className={i >= TOOLS.length ? 'motion-reduce:hidden' : undefined}>
                 <Tool tool={tool} phone={config.phone} />
               </li>
             ))}
