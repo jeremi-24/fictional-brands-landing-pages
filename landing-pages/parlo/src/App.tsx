@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/react';
 import { useEffect, useState } from 'react';
 import { LANGS, site, type Lang } from './content/site';
 import { Hero, Nav } from './sections/Hero';
-import { HoldMusic } from './components/HoldMusic';
 import { Footer, Pricing, Statement, Steps, Subjects, Trades, Trust } from './sections/Sections';
 
 /* ?lang=en and ?at=<section id> open the page in a language and at a section: used for the README captures */
@@ -51,7 +50,6 @@ export function App() {
         <Pricing config={content.pricing} />
       </main>
       <Footer invite={content.closing} config={content.footer} brand={content.nav.brand} />
-      {!at && <HoldMusic labels={content.nav.music} />}
       <Analytics />
     </>
   );

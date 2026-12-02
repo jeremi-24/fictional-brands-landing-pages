@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Brief } from '../components/Brief';
 import { Icon, Tool, TOOLS } from '../components/Icon';
 import { Mark } from '../components/Mark';
+import { useRing } from '../components/ring';
 import { LANGS, PICTURE, type Lang, type Site } from '../content/site';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,6 +111,7 @@ function useDepth() {
 
 export function Hero({ config }: { config: Site['hero'] }) {
   const ground = useDepth();
+  const ring = useRing();
   const [shown, setShown] = useState(true);
   return (
     <div id="top" className="overflow-x-clip pb-6">
@@ -144,7 +146,7 @@ export function Hero({ config }: { config: Site['hero'] }) {
 
       {/* the frame: the hands holding out their phones, moving slower than the page, all pointing at the brief you give Parlo */}
       <div className="wrap mt-10">
-        <div className="relative isolate grid h-[min(560px,70svh)] min-h-[420px] animate-open place-items-center overflow-hidden rounded-[28px] bg-night px-4 [animation-delay:200ms]">
+        <div onPointerEnter={ring.start} onPointerLeave={ring.stop} className="relative isolate grid h-[min(560px,70svh)] min-h-[420px] animate-open place-items-center overflow-hidden rounded-[28px] bg-night px-4 [animation-delay:200ms]">
           <div ref={ground} aria-hidden="true" className="absolute inset-x-0 -top-[20%] -z-10 h-[125%] bg-halo will-change-transform">
             {shown && <img src={PICTURE} alt="" className="size-full object-cover" onError={() => setShown(false)} />}
           </div>

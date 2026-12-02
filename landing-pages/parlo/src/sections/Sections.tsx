@@ -215,48 +215,6 @@ export function Steps({ config }: { config: Site['steps'] }) {
   );
 }
 
-/** A short tick, like an iPhone's wheel, and a buzz on phones that have one. Browsers only allow sound after a first click or key. */
-function useTicks() {
-  const context = useRef<AudioContext | null>(null);
-  const [on, setOn] = useState(true);
-  const enabled = useRef(on);
-  enabled.current = on;
-  useEffect(() => {
-    const wake = () => {
-      context.current ??= new AudioContext();
-      void context.current.resume();
-    };
-    addEventListener('pointerdown', wake);
-    addEventListener('keydown', wake);
-    return () => {
-      removeEventListener('pointerdown', wake);
-      removeEventListener('keydown', wake);
-    };
-  }, []);
-  const tick = () => {
-    const ctx = context.current;
-    if (!enabled.current || !ctx || ctx.state !== 'running') return;
-    const at = ctx.currentTime;
-    const tone = ctx.createOscillator();
-    const level = ctx.createGain();
-    tone.type = 'triangle';
-    tone.frequency.setValueAtTime(320, at);
-    tone.frequency.exponentialRampToValueAtTime(110, at + 0.03);
-    level.gain.setValueAtTime(0.0001, at);
-    level.gain.exponentialRampToValueAtTime(0.22, at + 0.002);
-    level.gain.exponentialRampToValueAtTime(0.0001, at + 0.045);
-    tone.connect(level).connect(ctx.destination);
-    tone.start(at);
-    tone.stop(at + 0.05);
-    try {
-      navigator.vibrate?.(6);
-    } catch {
-      // no buzz on this device
-    }
-  };
-  return { on, setOn, tick };
-}
-
 /** One subject as a badge of frosted glass; all have one width, so that the scale alone tells their rank. */
 function Badge({ item, className = '' }: { item: Site['subjects']['items'][number]; className?: string }) {
   return (
@@ -276,7 +234,6 @@ export function Subjects({ config }: { config: Site['subjects'] }) {
   const last = useRef(-1);
   const [current, setCurrent] = useState(0);
   const [calm] = useState(still);
-  const ticks = useTicks();
   const place = (raw: number) => {
     // a still moment on landing and before leaving: the frame settles first, then the wheel turns
     const p = Math.min(1, Math.max(0, (raw - 0.1) / 0.8));
@@ -290,7 +247,6 @@ export function Subjects({ config }: { config: Site['subjects'] }) {
     });
     const index = Math.round(at);
     if (index !== last.current) {
-      if (last.current !== -1) ticks.tick();
       last.current = index;
       setCurrent(index);
     }
@@ -341,16 +297,6 @@ export function Subjects({ config }: { config: Site['subjects'] }) {
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => ticks.setOn((on) => !on)}
-                aria-pressed={ticks.on}
-                aria-label={ticks.on ? config.soundOff : config.soundOn}
-                title={ticks.on ? config.soundOff : config.soundOn}
-                className="absolute top-5 right-5 grid size-11 cursor-pointer place-items-center rounded-full bg-white/50 text-night ring-1 ring-white/60 transition-colors hover:bg-white/80"
-              >
-                <Icon name={ticks.on ? 'volume-2' : 'volume-x'} className="size-5" />
-              </button>
             </div>
           </div>
         </div>

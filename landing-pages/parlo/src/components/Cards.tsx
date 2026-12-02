@@ -94,8 +94,8 @@ function Backdrop() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      {shown && <img src={CALLS_PICTURE} alt="" loading="lazy" onError={() => setShown(false)} className="drift absolute inset-x-0 -top-[10%] -z-20 h-[120%] w-full object-cover object-right" style={vars({ '--k': -50 })} />}
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(120deg,var(--color-teal),var(--color-petrol)_55%,var(--color-night))] ${shown ? 'opacity-80' : ''}`} />
+      {shown && <img src={CALLS_PICTURE} alt="" loading="lazy" onError={() => setShown(false)} className="drift absolute inset-x-0 -top-[10%] -z-20 h-[120%] w-full -scale-x-100 object-cover object-right" style={vars({ '--k': -50 })} />}
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(240deg,var(--color-teal),var(--color-petrol)_55%,var(--color-night))] ${shown ? 'opacity-80' : ''}`} />
     </>
   );
 }
@@ -136,10 +136,10 @@ export function StatementCards({ cards }: { cards: Cards }) {
         </div>
       </Card>
 
-      <article className="relative isolate grid min-h-[380px] overflow-hidden rounded-[28px] bg-night p-7 text-cream sm:p-8 md:col-span-2 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-6">
+      <article className="relative isolate grid min-h-[380px] overflow-hidden rounded-[28px] bg-night p-7 text-cream sm:p-8 md:col-span-2 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-6">
         <Backdrop />
-        <div aria-hidden="true" className="absolute -right-24 -bottom-40 -z-10 size-[28rem] rounded-full bg-signal/20 blur-3xl" />
-        <div className="flex flex-col">
+        <div aria-hidden="true" className="absolute -bottom-40 -left-24 -z-10 size-[28rem] rounded-full bg-signal/20 blur-3xl" />
+        <div className="flex flex-col md:order-2">
           <h3 className="max-w-sm text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em]">{parallel.title}</h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-snug font-medium text-cream/70">{parallel.text}</p>
           <a href="#demo" className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-cream px-5 py-3 text-sm font-semibold text-night transition-colors hover:bg-paper md:mt-auto">
@@ -150,14 +150,14 @@ export function StatementCards({ cards }: { cards: Cards }) {
 
         {/* one Parlo, every call at once: the mark at the hub, a line running to each caller */}
         <div className="mt-8 flex flex-col justify-center md:mt-0">
-          <div className="flex items-center md:justify-end">
+          <div className="flex flex-row-reverse items-center md:justify-end">
             <span className="relative hidden size-20 shrink-0 place-items-center rounded-full bg-paper shadow-2xl shadow-black/30 md:grid">
               <span className="absolute inset-0 animate-ping rounded-full border-2 border-signal/50" />
               <Mark className="size-12" />
             </span>
             <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="hidden h-64 w-12 shrink-0 md:block">
               {[16.7, 50, 83.3].map((y) => (
-                <path key={y} d={`M0 50 C50 50 50 ${y} 100 ${y}`} fill="none" className="animate-flow stroke-signal" strokeWidth="2" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+                <path key={y} d={`M100 50 C50 50 50 ${y} 0 ${y}`} fill="none" className="animate-flow stroke-signal" strokeWidth="2" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
               ))}
             </svg>
             <ul className="flex h-64 w-full flex-col justify-around md:max-w-[340px] md:flex-1">

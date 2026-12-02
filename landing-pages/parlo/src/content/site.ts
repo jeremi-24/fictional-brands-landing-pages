@@ -13,7 +13,6 @@ const fr = {
       { label: 'Tarifs', href: '#tarifs' },
     ],
     language: 'Langue',
-    music: { play: 'Musique d’attente', stop: 'Couper la musique', note: 'Celle que vos clients n’entendront plus.' },
     cta: 'Demander une démo',
   },
   hero: {
@@ -85,8 +84,6 @@ const fr = {
   subjects: {
     title: 'Traite tous vos sujets.',
     text: 'Livraison, facture, rendez-vous ou réclamation : Parlo connaît la réponse, et la donne comme il faut.',
-    soundOn: 'Activer le bruitage',
-    soundOff: 'Couper le bruitage',
     /** short subjects passing on a wheel, each with what Parlo did about it */
     items: [
       { icon: 'truck', topic: 'Livraison', done: 'Suivi envoyé par SMS' },
@@ -171,7 +168,6 @@ const en: Site = {
       { label: 'Pricing', href: '#tarifs' },
     ],
     language: 'Language',
-    music: { play: 'Hold music', stop: 'Stop the music', note: 'The one your customers won’t hear any more.' },
     cta: 'Book a demo',
   },
   hero: {
@@ -240,8 +236,6 @@ const en: Site = {
   subjects: {
     title: 'Handles every subject.',
     text: 'Delivery, invoice, booking or complaint: Parlo knows the answer, and gives it the right way.',
-    soundOn: 'Turn ticks on',
-    soundOff: 'Turn ticks off',
     /** short subjects passing on a wheel, each with what Parlo did about it */
     items: [
       { icon: 'truck', topic: 'Delivery', done: 'Tracking texted' },
@@ -324,7 +318,6 @@ const de: Site = {
       { label: 'Preise', href: '#tarifs' },
     ],
     language: 'Sprache',
-    music: { play: 'Warteschleife', stop: 'Musik stoppen', note: 'Die Ihre Kunden nicht mehr hören werden.' },
     cta: 'Demo anfragen',
   },
   hero: {
@@ -393,8 +386,6 @@ const de: Site = {
   subjects: {
     title: 'Erledigt jedes Thema.',
     text: 'Lieferung, Rechnung, Termin oder Reklamation: Parlo kennt die Antwort und gibt sie im richtigen Ton.',
-    soundOn: 'Klicken einschalten',
-    soundOff: 'Klicken ausschalten',
     /** short subjects passing on a wheel, each with what Parlo did about it */
     items: [
       { icon: 'truck', topic: 'Lieferung', done: 'Tracking per SMS' },

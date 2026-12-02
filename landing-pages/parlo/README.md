@@ -31,9 +31,9 @@ Open http://localhost:5173.
 - Hands from all over the world holding out their phones toward the brief you give Parlo: a field where examples type themselves, a list of sources, a file to attach, a voice to choose. It sends nothing.
 - A sentence that lights up word by word as you scroll, then three cards: a clock whose hands never stop over a sky turning from day to night, flags of thirty languages passing both ways, and Parlo at the hub of a thousand calls.
 - Three steps that stay readable while their picture holds still beside them: the tools gathering, the documents learned, a call summed up.
-- A wheel of subjects that turns with the scroll, the one in the middle the largest, with a soft tick like an iPhone's picker (after a first click, with an off switch) and a short buzz on phones.
+- A wheel of subjects that turns with the scroll, the one in the middle the largest.
 - Rows of photos of trades crossing each other, a night band of promises, pricing with the most chosen plan set apart, and a last call over raised hands that runs into the footer.
-- Hold music, to hear what your customers won't any more: the ringing tone, then Greensleeves on a music box as if down a phone line, played by the browser itself. It starts on the visitor's first click, tap or key (browsers allow no sound before) and its button stops it.
+- While the pointer rests on the opening's picture, a phone rings, as heard in the earpiece; the browser plays it itself, once the visitor has clicked or pressed a key on the page (browsers allow no sound before).
 - English, French and German: the browser's language at first, then the one chosen in the bar (or `?lang=en`, `fr`, `de` in the address). Keyboard friendly; with `prefers-reduced-motion`, nothing moves and the wheel becomes a list.
 
 ## Use your own pictures
@@ -64,7 +64,7 @@ Every picture is a plain file, named in `src/content/site.ts`. Replace the file,
 - Logos of the tools Parlo plugs into: [Simple Icons](https://simpleicons.org) (CC0); the marks stay their owners' trademarks and are shown as compatible tools only, never as customers.
 - Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
 - Icons: [Lucide](https://lucide.dev) (ISC), copied into `src/components/Icon.tsx`; the two social marks of the footer come from [Phosphor Icons](https://phosphoricons.com) (MIT).
-- Parlo's mark, the clock and the night sky: made in code for this project. The hold music is Greensleeves (public domain), played by the browser.
+- Parlo's mark, the clock, the night sky and the ringing tone: made in code for this project.
 - Font: Manrope (Google Fonts, SIL Open Font License).
 
 Visits are counted with Vercel Web Analytics when the page is deployed on Vercel with Analytics enabled; remove `<Analytics />` from `src/App.tsx` if you do not want it.
