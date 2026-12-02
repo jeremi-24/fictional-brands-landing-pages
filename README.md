@@ -23,7 +23,7 @@ Free to use, MIT licensed.
           <img src="previews/parlo.jpg" alt="Parlo: a changing customer question above Parlo answers 24/7, and hands holding out phones toward the brief" width="700">
         </a>
       </td>
-      <td><strong><a href="landing-pages/parlo">Parlo</a></strong></td>
+      <td><strong><a href="landing-pages/parlo">Parlo</a></strong> · <a href="https://parlo-omega.vercel.app">Live</a></td>
       <td>An AI agent that answers your customers on any subject, at any hour, with a wheel of subjects that ticks as you scroll.</td>
     </tr>
     <tr>

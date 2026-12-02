@@ -4,7 +4,9 @@ An AI agent that takes your customers' calls: it knows your whole company, answe
 
 Built with **React 19, TypeScript, Vite and Tailwind CSS 4**. No animation library: every movement follows the scroll through one small hook.
 
-![Parlo landing page](../../previews/parlo.jpg)
+**Live: [parlo-omega.vercel.app](https://parlo-omega.vercel.app)**
+
+[![Parlo landing page](../../previews/parlo.jpg)](https://parlo-omega.vercel.app)
 
 ## Inside the page
 
