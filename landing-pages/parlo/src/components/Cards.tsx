@@ -94,7 +94,7 @@ function Backdrop() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      {shown && <img src={CALLS_PICTURE} alt="" loading="lazy" onError={() => setShown(false)} className="drift absolute inset-x-0 -top-[10%] -z-20 h-[120%] w-full -scale-x-100 object-cover object-right" style={vars({ '--k': -50 })} />}
+      {shown && <img src={CALLS_PICTURE} alt="" loading="lazy" onError={() => setShown(false)} className="drift absolute inset-x-0 -top-[10%] -z-20 h-[120%] w-full object-cover object-right" style={vars({ '--k': -50 })} />}
       <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(240deg,var(--color-teal),var(--color-petrol)_55%,var(--color-night))] ${shown ? 'opacity-80' : ''}`} />
     </>
   );
