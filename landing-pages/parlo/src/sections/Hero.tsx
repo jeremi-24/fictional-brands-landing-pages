@@ -146,7 +146,7 @@ export function Hero({ config }: { config: Site['hero'] }) {
 
       {/* the frame: the hands holding out their phones, moving slower than the page, all pointing at the brief you give Parlo */}
       <div className="wrap mt-10">
-        <div onPointerEnter={ring.start} onPointerLeave={ring.stop} className="relative isolate grid h-[min(560px,70svh)] min-h-[420px] animate-open place-items-center overflow-hidden rounded-[28px] bg-night px-4 [animation-delay:200ms]">
+        <div onPointerEnter={ring.start} onPointerDown={ring.start} onPointerLeave={ring.stop} className="relative isolate grid h-[min(560px,70svh)] min-h-[420px] animate-open place-items-center overflow-hidden rounded-[28px] bg-night px-4 [animation-delay:200ms]">
           <div ref={ground} aria-hidden="true" className="absolute inset-x-0 -top-[20%] -z-10 h-[125%] bg-halo will-change-transform">
             {shown && <img src={PICTURE} alt="" className="size-full object-cover" onError={() => setShown(false)} />}
           </div>

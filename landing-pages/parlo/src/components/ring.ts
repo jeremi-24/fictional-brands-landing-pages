@@ -3,34 +3,52 @@ import { useEffect, useRef } from 'react';
 /**
  * The ringing tone of a French phone line (440 Hz, twice, then a pause), as heard in the earpiece,
  * for as long as the pointer stays on the opening's picture. Played by the browser: no file.
- * Browsers allow sound only once the visitor has clicked or pressed a key somewhere on the page.
+ * Browsers allow sound only once the visitor has clicked, tapped or pressed a key on the page:
+ * the first of those, anywhere, unlocks it; a click on the picture starts it too.
  */
 export function useRing() {
   const context = useRef<AudioContext | null>(null);
   const stop = useRef<(() => void) | null>(null);
 
+  useEffect(() => {
+    const unlock = () => {
+      context.current ??= new AudioContext();
+      void context.current.resume();
+    };
+    addEventListener('pointerdown', unlock, { once: true });
+    addEventListener('keydown', unlock, { once: true });
+    return () => {
+      removeEventListener('pointerdown', unlock);
+      removeEventListener('keydown', unlock);
+      stop.current?.();
+    };
+  }, []);
+
   const start = () => {
-    if (stop.current) return;
     const ctx = (context.current ??= new AudioContext());
+    // a click while it already rings, silently, is what lets the browser play it
     void ctx.resume();
-    // the telephone: only the narrow band of a phone line passes
-    const line = ctx.createBiquadFilter();
-    line.type = 'bandpass';
-    line.frequency.value = 1000;
-    line.Q.value = 0.7;
+    if (stop.current) return;
+    // the telephone: only the band of a phone line passes, 300 to 3,400 Hz, which leaves the 440 Hz whole
+    const low = ctx.createBiquadFilter();
+    low.type = 'highpass';
+    low.frequency.value = 300;
+    const high = ctx.createBiquadFilter();
+    high.type = 'lowpass';
+    high.frequency.value = 3400;
     const master = ctx.createGain();
-    master.gain.value = 0.5;
-    line.connect(master).connect(ctx.destination);
+    master.gain.value = 1;
+    low.connect(high).connect(master).connect(ctx.destination);
 
     const ring = (at: number) => {
       const tone = ctx.createOscillator();
       const level = ctx.createGain();
       tone.frequency.value = 440;
       level.gain.setValueAtTime(0, at);
-      level.gain.linearRampToValueAtTime(0.18, at + 0.02);
-      level.gain.setValueAtTime(0.18, at + 1.4);
+      level.gain.linearRampToValueAtTime(0.4, at + 0.02);
+      level.gain.setValueAtTime(0.4, at + 1.4);
       level.gain.linearRampToValueAtTime(0, at + 1.5);
-      tone.connect(level).connect(line);
+      tone.connect(level).connect(low);
       tone.start(at);
       tone.stop(at + 1.6);
     };
@@ -52,6 +70,5 @@ export function useRing() {
     };
   };
 
-  useEffect(() => () => stop.current?.(), []);
   return { start, stop: () => stop.current?.() };
 }
