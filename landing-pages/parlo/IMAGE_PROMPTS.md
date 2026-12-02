@@ -16,6 +16,12 @@ The sequel of the opening: the same hands, free.
 Painterly photographic artwork in the same style: soft peach to petrol-blue background with film grain; the same diverse hands from around the world now raised and free, no phones any more, a feeling of relief, the center kept soft and empty for text, no faces, 21:9
 ```
 
+## Behind the 1,000-calls card (`appels-support.webp`, 3:1)
+
+```text
+Painterly photographic artwork in soft pastel tones with film grain, in a peach, sand and deep petrol-blue palette: a young customer support agent with a headset, smiling as she talks, seen in profile at a desk on the right of the frame, warm soft light from a window, the whole left half of the image soft, dark and empty, slightly blurred background, unretouched, very wide 3:1
+```
+
 ## The trades (4:5)
 
 **metier-boutique**

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { LANGS, LOGO, PICTURE, site } from '../src/content/site.ts';
+import { CALLS_PICTURE, LANGS, LOGO, PICTURE, site } from '../src/content/site.ts';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -28,7 +28,7 @@ for (const lang of LANGS) {
 }
 assert.ok(existsSync(new URL(`../public${LOGO}`, import.meta.url)), `missing ${LOGO}`);
 // the photos may still be on their way: listed, not failed
-const photos = [...site.fr.trades.items.map((item) => item.picture), site.fr.closing.picture].filter((src) => !existsSync(new URL(`../public${src}`, import.meta.url)));
+const photos = [...site.fr.trades.items.map((item) => item.picture), site.fr.closing.picture, CALLS_PICTURE].filter((src) => !existsSync(new URL(`../public${src}`, import.meta.url)));
 if (photos.length) console.log(`photos still to add: ${photos.join(', ')}`);
 for (const lang of LANGS) assert.equal(site[lang].pricing.plans.filter((plan) => plan.badge).length, 1, `${lang}: one plan, and one only, is set apart`);
 assert.ok(existsSync(new URL(`../public${PICTURE}`, import.meta.url)), `missing ${PICTURE}`);

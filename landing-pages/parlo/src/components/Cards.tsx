@@ -15,7 +15,8 @@ import sa from 'flag-icons/flags/1x1/sa.svg';
 import tr from 'flag-icons/flags/1x1/tr.svg';
 import us from 'flag-icons/flags/1x1/us.svg';
 import type { CSSProperties, ReactNode } from 'react';
-import type { Site } from '../content/site';
+import { useState } from 'react';
+import { CALLS_PICTURE, type Site } from '../content/site';
 import { Icon } from './Icon';
 import { Mark } from './Mark';
 
@@ -88,6 +89,17 @@ function Hours({ hours }: { hours: Cards['hours'] }) {
   );
 }
 
+/** The photo behind the calls card, under the same gradient made lighter so that the agent shows through; the gradient alone until the photo comes. */
+function Backdrop() {
+  const [shown, setShown] = useState(true);
+  return (
+    <>
+      {shown && <img src={CALLS_PICTURE} alt="" loading="lazy" onError={() => setShown(false)} className="drift absolute inset-x-0 -top-[10%] -z-20 h-[120%] w-full object-cover object-right" style={vars({ '--k': -50 })} />}
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(120deg,var(--color-teal),var(--color-petrol)_55%,var(--color-night))] ${shown ? 'opacity-80' : ''}`} />
+    </>
+  );
+}
+
 /** The three cards under the statement: open all hours, every language, a thousand calls at once. */
 export function StatementCards({ cards }: { cards: Cards }) {
   const { hours, languages, parallel } = cards;
@@ -124,7 +136,8 @@ export function StatementCards({ cards }: { cards: Cards }) {
         </div>
       </Card>
 
-      <article className="relative isolate grid min-h-[380px] overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,var(--color-teal),var(--color-petrol)_55%,var(--color-night))] p-7 text-cream sm:p-8 md:col-span-2 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-6">
+      <article className="relative isolate grid min-h-[380px] overflow-hidden rounded-[28px] bg-night p-7 text-cream sm:p-8 md:col-span-2 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-6">
+        <Backdrop />
         <div aria-hidden="true" className="absolute -right-24 -bottom-40 -z-10 size-[28rem] rounded-full bg-signal/20 blur-3xl" />
         <div className="flex flex-col">
           <h3 className="max-w-sm text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em]">{parallel.title}</h3>

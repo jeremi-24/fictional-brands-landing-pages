@@ -472,6 +472,9 @@ export const LOGO = '/logo.png';
 /** hands from all over the world holding out phones toward the middle, where the brief sits; shared by every language */
 export const PICTURE = '/images/appels.webp';
 
+/** behind the 1,000-calls card: a support agent on a headset, wide (3:1), the left side kept calm for the words */
+export const CALLS_PICTURE = '/images/appels-support.webp';
+
 export const LANGS = ['fr', 'en', 'de'] as const;
 export type Lang = (typeof LANGS)[number];
 export const site: Record<Lang, Site> = { fr, en, de };
