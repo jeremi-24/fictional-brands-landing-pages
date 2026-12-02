@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { CALLS_PICTURE, type Site } from '../content/site';
 import { Icon } from './Icon';
 import { Mark } from './Mark';
+import { still } from './progress';
 
 type Cards = Site['statement']['cards'];
 const vars = (values: Record<string, number | string>) => values as CSSProperties;
@@ -103,6 +104,8 @@ function Backdrop() {
 /** The three cards under the statement: open all hours, every language, a thousand calls at once. */
 export function StatementCards({ cards }: { cards: Cards }) {
   const { hours, languages, parallel } = cards;
+  // with motion turned off the rows stand still: one set each, to scroll with a finger
+  const calm = still();
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Hours hours={hours} />
@@ -123,9 +126,9 @@ export function StatementCards({ cards }: { cards: Cards }) {
         </svg>
         <div aria-hidden="true" className="absolute inset-x-0 bottom-8 space-y-3 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
           {FLAGS.map((row, r) => (
-            <div key={r} className="overflow-hidden">
-              <ul className={`flex w-max gap-3 ${r === 0 ? 'animate-marquee' : 'animate-marquee-back'} [animation-duration:30s]`}>
-                {[...row, ...row, ...row, ...row].map((flag, i) => (
+            <div key={r} className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <ul className={`flex w-max gap-3 ${calm ? 'px-8' : r === 0 ? 'animate-marquee' : 'animate-marquee-back'} [animation-duration:30s]`}>
+                {(calm ? row : [...row, ...row, ...row, ...row]).map((flag, i) => (
                   <li key={i} className="size-14 shrink-0 overflow-hidden rounded-full shadow-lg ring-2 shadow-black/30 ring-cream/15">
                     <img src={flag} alt="" className="size-full object-cover" />
                   </li>

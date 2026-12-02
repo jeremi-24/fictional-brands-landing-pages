@@ -319,6 +319,7 @@ function Tile({ item, wide }: { item: Site['trades']['items'][number]; wide: boo
 export function Trades({ config }: { config: Site['trades'] }) {
   const band = useProgress<HTMLDivElement>();
   const rows = [config.items, [...config.items].reverse()];
+  const calm = still();
   return (
     <section id="metiers" className="scroll-mt-20 py-12">
       <div className="wrap">
@@ -327,10 +328,13 @@ export function Trades({ config }: { config: Site['trades'] }) {
       </div>
       <div ref={band} className="mt-8 space-y-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
         {rows.map((row, r) => (
-          <div key={r} className="flex w-max gap-4 will-change-transform" style={{ transform: `translateX(calc((var(--p, 0.5) - 0.5) * ${r ? 280 : -280}px - ${r ? 320 : 180}px))` }}>
-            {[...row, ...row, ...row].map((item, i) => (
-              <Tile key={i} item={item} wide={(i + r) % 3 === 0} />
-            ))}
+          // a finger can scroll each row too; with motion turned off they stand still, one set each
+          <div key={r} className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className={`flex w-max gap-4 ${calm ? 'px-5 sm:px-8' : 'will-change-transform'}`} style={calm ? undefined : { transform: `translateX(calc((var(--p, 0.5) - 0.5) * ${r ? 280 : -280}px - ${r ? 320 : 180}px))` }}>
+              {(calm ? row : [...row, ...row, ...row]).map((item, i) => (
+                <Tile key={i} item={item} wide={(i + r) % 3 === 0} />
+              ))}
+            </div>
           </div>
         ))}
       </div>
