@@ -23,7 +23,7 @@ Free to use, MIT licensed.
           <img src="previews/rode.jpg" alt="Rode: a depot of white vans seen from above, with the headline and a card for each of three vehicles" width="700">
         </a>
       </td>
-      <td><strong><a href="landing-pages/rode">Rode</a></strong></td>
+      <td><strong><a href="landing-pages/rode">Rode</a></strong> · <a href="https://rode-five.vercel.app">Live</a></td>
       <td>GPS tracking for a company fleet, with a vehicle you can look up on the map.</td>
     </tr>
     <tr>
