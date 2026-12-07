@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-bg: #07090d;
+  --color-bg-2: #0a0d13;
+  --color-card: #11151e;
+  --color-card-2: #1a202d;
+  --color-fg: #f2f4f8;
+  --color-muted: #939caf;
+  --color-line: #232a39;
+  /* the main action */
+  --color-accent: #c9f560;
+  --color-accent-fg: #0b1004;
+  /* data: routes, bars, moving vehicles */
+  --color-route: #c9f560;
+  --color-route-fg: #0b1004;
+  --color-ok: #4ed696;
+  --color-ok-fg: #6be3ab;
+  --color-warn: #ffab33;
+  --color-warn-fg: #ffc066;
+  /* the opening and the bar */
+  --color-hero: #07090d;
+  --color-hero-fg: #f2f4f8;
+  --color-hero-muted: #b3bacb;
+  /* the coloured band: steps, closing, the console's menu */
+  --color-band: #0f131c;
+  --color-band-fg: #f2f4f8;
+  --color-map: #0c1017;
+  --color-map-block: #131925;
+  --color-map-road: #1f2736;
+  --color-map-main: #2e3749;
+  --color-map-park: #12251d;
+  /* hardware */
+  --color-bezel: #14171f;
+  --color-metal: #8b96ac;
+  --radius-btn: 0.625rem;
+  --radius-card: 0.875rem;
+  --radius-frame: 1.375rem;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --nav-height: 4rem;
+  --display-weight: 600;
+  --display-tracking: -0.04em;
+  --display-leading: 1.04;
+  --display-scale: 1;
+  --float: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 48px -28px rgb(0 0 0 / 0.9);
+}
+
+/* one section per screen, under the fixed bar: centred, and allowed to grow only when its content cannot fit */
+@utility full-screen {
+  display: flex;
+  min-height: calc(100svh - var(--nav-height));
+  flex-direction: column;
+  justify-content: center;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+@utility display-xl { font-size: calc(var(--display-scale) * clamp(2.5rem, min(5.2vw, 9svh), 4.25rem)); }
+@utility display-l { font-size: calc(var(--display-scale) * clamp(1.9rem, min(3.6vw, 6.4svh), 2.75rem)); }
+@utility display-m { font-size: calc(var(--display-scale) * clamp(1.5rem, min(2.6vw, 4.8svh), 2.1rem)); }
+
+/* anything that floats above the page */
+@utility float { box-shadow: var(--float); }
+
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-btn);
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 150ms, translate 150ms;
+  &:hover { filter: brightness(1.08); translate: 0 -1px; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+html, body { overflow-x: clip; }
+body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-route); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* things arrive as they come on screen: App.tsx marks each .reveal with data-seen */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { --delay: 0ms; opacity: 0; translate: 0 2.5rem; transition: opacity 700ms ease-out var(--delay), translate 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay); }
+  .reveal[data-seen] { opacity: 1; translate: none; }
+  /* neighbours follow one another */
+  .reveal:nth-child(2) { --delay: 120ms; }
+  .reveal:nth-child(3) { --delay: 240ms; }
+  .reveal:nth-child(4) { --delay: 360ms; }
+  .reveal:nth-child(5) { --delay: 480ms; }
+  .reveal img { scale: 1.15; transition: scale 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay); }
+  .reveal[data-seen] img { scale: 1; }
+  /* chart bars grow and phone alerts drop in once their block is there */
+  .bar { scale: 1 0; transform-origin: bottom; transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .notif { opacity: 0; translate: 0 -0.75rem; transition: opacity 400ms ease-out, translate 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  [data-seen] .bar { scale: 1; }
+  [data-seen] .notif { opacity: 1; translate: none; }
+  .pop { animation: pop 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes pop { from { opacity: 0; translate: 0 1.25rem; } }
